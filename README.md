@@ -1,6 +1,6 @@
 # 🔇 StonemuteSMP – LiteBans <-> SimpleVoiceChat Mute-Sync (Folia 26.2)
 
-Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.0.0).  
+Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.1.0).  
 StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (Java 25, `folia-supported: true`) zur Synchronisation von LiteBans-Mutes mit SimpleVoiceChat.
 
 ---
@@ -57,7 +57,7 @@ Abhängigkeiten: `depend: [voicechat, LiteBans]`, `softdepend: [LuckPerms]`.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.0.0.jar`.
+Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.0.jar`.
 
 ---
 
@@ -66,3 +66,12 @@ Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.0.0.jar`.
 ### 🚀 Folia-26.2-Migration (aus Stonemute portiert)
 * **Vollständige Folia-26.2-Portierung:** Alle `BukkitScheduler`-Aufrufe in `MuteService`, `LiteBansHook` und `VoiceChatHook` auf `GlobalRegionScheduler`, `AsyncScheduler` und `EntityScheduler` umgestellt (`folia-supported: true`).
 * **SmallCaps-Ausgaben:** Alle Command- und ActionBar-Nachrichten einheitlich auf Deutsch in SmallCaps.
+
+---
+
+## 6. Changelog v1.1.0
+
+### 🔄 Automatisches Config-Update & GitHub-Update-Checker
+* **Versionierung:** Plugin auf Version `1.1.0` (`+0.1.0` Minor) angehoben.
+* **Automatisches Config-Update (`ConfigUtil.loadAndSync`):** Fehlende Optionen in `config.yml` werden bei Start & `/stonemute reload` automatisch aus dem JAR ergänzt, ohne bestehende Einstellungen zu überschreiben.
+* **Folia-nativer GitHub-Update-Checker:** Prüft beim Start über `AsyncScheduler` auf neue Releases (`Z7534/StonemuteSMP`) und informiert Admins (`stonemute.admin`) beim Join.

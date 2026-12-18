@@ -6,6 +6,7 @@ import de.Z7534.stonemutesmp.hook.LuckPermsHook;
 import de.Z7534.stonemutesmp.hook.VoiceChatHook;
 import de.Z7534.stonemutesmp.listener.PlayerConnectionListener;
 import de.Z7534.stonemutesmp.mute.MuteService;
+import de.Z7534.stonemutesmp.util.ConfigUtil;
 import de.Z7534.stonemutesmp.util.SmallCapsUtil;
 import de.maxhenkel.voicechat.api.BukkitVoicechatService;
 import org.bukkit.command.Command;
@@ -14,6 +15,7 @@ import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.io.File;
 import java.util.Collections;
 import java.util.List;
 
@@ -36,7 +38,8 @@ public final class StonemuteSMP extends JavaPlugin implements CommandExecutor, T
             return;
         }
 
-        saveDefaultConfig();
+        ConfigUtil.loadAndSync(this, new File(getDataFolder(), "config.yml"), "config.yml");
+        reloadConfig();
         this.settings = new StonemuteConfig(this);
 
         BukkitVoicechatService voicechatService =
@@ -70,6 +73,8 @@ public final class StonemuteSMP extends JavaPlugin implements CommandExecutor, T
             getCommand("stonemute").setTabCompleter(this);
         }
 
+        new de.Z7534.stonemutesmp.util.GitHubUpdateChecker(this, "Z7534", "StonemuteSMP", "stonemute.admin").start();
+
         getLogger().info("StonemuteSMP (Folia 26.2) aktiv: LiteBans-Mutes werden auf SimpleVoiceChat uebertragen.");
     }
 
@@ -89,6 +94,7 @@ public final class StonemuteSMP extends JavaPlugin implements CommandExecutor, T
     }
 
     public void reload() {
+        ConfigUtil.loadAndSync(this, new File(getDataFolder(), "config.yml"), "config.yml");
         reloadConfig();
         this.settings = new StonemuteConfig(this);
         if (muteService != null) {
