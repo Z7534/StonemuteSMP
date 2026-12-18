@@ -33,13 +33,13 @@ public final class MuteService {
         this.settings = settings;
     }
 
-    public void start() {
+    public synchronized void start() {
         long ticks = Math.max(20L, settings.refreshIntervalSeconds() * 20L);
         refreshTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> refreshAll(), ticks, ticks);
         refreshAll();
     }
 
-    public void updateSettings(StonemuteConfig newSettings) {
+    public synchronized void updateSettings(StonemuteConfig newSettings) {
         this.settings = newSettings;
         if (refreshTask != null) {
             refreshTask.cancel();
@@ -48,7 +48,7 @@ public final class MuteService {
         }
     }
 
-    public void shutdown() {
+    public synchronized void shutdown() {
         if (refreshTask != null) {
             refreshTask.cancel();
             refreshTask = null;
@@ -106,7 +106,11 @@ public final class MuteService {
             boolean isMuted = settings.checkAllServerScopes()
                     ? database.isPlayerMuted(uuid, ip, Database.ANY_SERVER_SCOPE)
                     : database.isPlayerMuted(uuid, ip);
-            muted.put(uuid, isMuted);
+            if (Bukkit.getPlayer(uuid) != null) {
+                muted.put(uuid, isMuted);
+            } else {
+                muted.remove(uuid);
+            }
         } catch (Exception e) {
             plugin.getLogger().log(Level.WARNING, "Mute-Abfrage bei LiteBans fehlgeschlagen fuer " + uuid, e);
         }
