@@ -1,0 +1,68 @@
+# 🔇 StonemuteSMP – LiteBans <-> SimpleVoiceChat Mute-Sync (Folia 26.2)
+
+Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.0.0).  
+StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (Java 25, `folia-supported: true`) zur Synchronisation von LiteBans-Mutes mit SimpleVoiceChat.
+
+---
+
+## 📑 Inhaltsverzeichnis
+1. [Übersicht & Funktionsweise](#-übersicht--funktionsweise)
+2. [Befehle & Berechtigungen](#1-befehle--berechtigungen)
+3. [Konfiguration](#2-konfiguration)
+4. [Folia-26.2-Architektur](#3-folia-262-architektur)
+5. [Kompilierung & Entwicklung](#4-kompilierung--entwicklung)
+6. [Changelog v1.0.0](#5-changelog-v100)
+
+---
+
+## 🧩 Übersicht & Funktionsweise
+
+* **Automatischer Voice-Mute:** Sobald ein Spieler über **LiteBans** gemutet wird, blockiert StonemuteSMP sofort eingehende Mikrofon-Pakete im **SimpleVoiceChat** (`MicrophonePacketEvent`).
+* **Kein Lag im Voice-Thread:** Der Voicechat-Thread liest ausschließlich aus einem Thread-sicheren In-Memory-Cache (`ConcurrentHashMap`) und führt niemals Datenbankabfragen aus.
+* **Echtzeit- & Intervall-Sync:** Reagiert sofort auf LiteBans-Events (`entryAdded`/`entryRemoved`) und synchronisiert zusätzlich periodisch (auch für netzwerkweite Mutes anderer Server).
+* **LuckPerms-Bypass:** Optionaler Bypass über `stonemute.bypass`.
+
+---
+
+## 1. Befehle & Berechtigungen
+
+| Befehl | Beschreibung | Berechtigung |
+| :--- | :--- | :--- |
+| `/stonemute` | Zeigt Plugin-Version und Hilfe an | `stonemute.admin` |
+| `/stonemute reload` | Lädt `config.yml` neu und aktualisiert den Mute-Cache | `stonemute.admin` |
+
+* `stonemute.admin` (Standard: `op`) – Zugriff auf `/stonemute reload`.
+* `stonemute.bypass` (Standard: `false`) – Erlaubt Sprechen im VoiceChat trotz aktivem LiteBans-Mute.
+
+---
+
+## 2. Konfiguration
+
+*Konfigurationsdatei:* `plugins/StonemuteSMP/config.yml`  
+Abhängigkeiten: `depend: [voicechat, LiteBans]`, `softdepend: [LuckPerms]`.
+
+---
+
+## 3. Folia-26.2-Architektur
+
+* Periodischer Mute-Refresh über `Bukkit.getGlobalRegionScheduler().runAtFixedRate(...)`.
+* LiteBans-Datenbankabfragen asynchron über `Bukkit.getAsyncScheduler().runNow(...)`.
+* ActionBar-Hinweise an gemutete Spieler über den spielereigenen `player.getScheduler().execute(...)`.
+
+---
+
+## 4. Kompilierung & Entwicklung
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
+.\gradlew.bat build --no-daemon
+```
+Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.0.0.jar`.
+
+---
+
+## 5. Changelog v1.0.0
+
+### 🚀 Folia-26.2-Migration (aus Stonemute portiert)
+* **Vollständige Folia-26.2-Portierung:** Alle `BukkitScheduler`-Aufrufe in `MuteService`, `LiteBansHook` und `VoiceChatHook` auf `GlobalRegionScheduler`, `AsyncScheduler` und `EntityScheduler` umgestellt (`folia-supported: true`).
+* **SmallCaps-Ausgaben:** Alle Command- und ActionBar-Nachrichten einheitlich auf Deutsch in SmallCaps.

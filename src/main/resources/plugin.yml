@@ -1,0 +1,23 @@
+name: StonemuteSMP
+version: '${version}'
+main: de.Z7534.stonemutesmp.StonemuteSMP
+api-version: '26.2'
+folia-supported: true
+authors: [Z7534]
+description: '${description}'
+depend: [voicechat, LiteBans]
+softdepend: [LuckPerms]
+
+commands:
+  stonemute:
+    description: Hauptbefehl fuer das StonemuteSMP-Plugin
+    usage: /<command> [reload]
+    permission: stonemute.admin
+
+permissions:
+  stonemute.admin:
+    description: Erlaubt das Neuladen von StonemuteSMP
+    default: op
+  stonemute.bypass:
+    description: Spieler kann trotz LiteBans-Mute im Voicechat sprechen
+    default: false
