@@ -1,6 +1,6 @@
 # 🔇 StonemuteSMP – LiteBans <-> SimpleVoiceChat Mute-Sync (Folia 26.2)
 
-Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.1.1).  
+Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.1.2).  
 StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (Java 25, `folia-supported: true`) zur Synchronisation von LiteBans-Mutes mit SimpleVoiceChat.
 
 ---
@@ -57,7 +57,7 @@ Abhängigkeiten: `depend: [voicechat, LiteBans]`, `softdepend: [LuckPerms]`.
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-25.0.3"
 .\gradlew.bat build --no-daemon
 ```
-Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.1.jar`.
+Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.2.jar`.
 
 ---
 
@@ -84,3 +84,10 @@ Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.1.jar`.
 * **Versionierung:** Plugin auf Version `1.1.1` (`+0.0.1` Patch) angehoben.
 * **Offline-Guard & Task-Sync (`MuteService`):** Verhindert das Wiedereinfügen ausgeloggter Spieler in `muted`; `start`/`updateSettings`/`shutdown` synchronisiert.
 * **`HttpClient`-Cleanup:** `GitHubUpdateChecker` schließt `HttpClient` per `try-with-resources`.
+
+---
+
+## Changelog v1.1.2
+
+* **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
+* **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
