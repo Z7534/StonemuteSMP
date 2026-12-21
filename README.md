@@ -12,6 +12,9 @@ StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (J
 4. [Folia-26.2-Architektur](#3-folia-262-architektur)
 5. [Kompilierung & Entwicklung](#4-kompilierung--entwicklung)
 6. [Changelog v1.0.0](#5-changelog-v100)
+7. [Changelog v1.1.0](#6-changelog-v110)
+8. [Changelog v1.1.1](#7-changelog-v111)
+9. [Changelog v1.1.2](#changelog-v112)
 
 ---
 
@@ -89,5 +92,5 @@ Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.2.jar`.
 
 ## Changelog v1.1.2
 
-* **Versionierung:** Patch-Update auf $(System.Collections.Hashtable.T).
-* **Build-Fix: Die Version in der plugin.yml wurde nicht neu erzeugt, daher zeigte /pl eine alte Version. processResources registriert Version und Beschreibung nun als Task-Inputs.**
+* **Versionierung:** Patch-Update auf `1.1.2`.
+* **Build-Fix:** Die Version in der `plugin.yml` wurde nicht neu erzeugt, daher zeigte `/pl` eine alte Version. `processResources` registriert Version und Beschreibung nun als Task-Inputs.
