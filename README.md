@@ -1,6 +1,6 @@
 # 🔇 StonemuteSMP – LiteBans <-> SimpleVoiceChat Mute-Sync (Folia 26.2)
 
-Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.1.2).  
+Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.2.0).  
 StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (Java 25, `folia-supported: true`) zur Synchronisation von LiteBans-Mutes mit SimpleVoiceChat.
 
 ---
@@ -15,6 +15,7 @@ StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (J
 7. [Changelog v1.1.0](#6-changelog-v110)
 8. [Changelog v1.1.1](#7-changelog-v111)
 9. [Changelog v1.1.2](#changelog-v112)
+10. [Changelog v1.2.0](#changelog-v120)
 
 ---
 
@@ -94,3 +95,13 @@ Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.2.jar`.
 
 * **Versionierung:** Patch-Update auf `1.1.2`.
 * **Build-Fix:** Die Version in der `plugin.yml` wurde nicht neu erzeugt, daher zeigte `/pl` eine alte Version. `processResources` registriert Version und Beschreibung nun als Task-Inputs.
+
+---
+
+## Changelog v1.2.0
+
+### 🔔 Live GitHub-Release-Update-Benachrichtigung im Chat (Folia 26.2)
+* **Versionierung:** Plugin auf Version `1.2.0` (`+0.1.0` Minor) angehoben.
+* **Live-Update-Checker (`GitHubUpdateChecker`):**
+  * Prüft im laufenden Betrieb alle 5 Minuten über den Folia `AsyncScheduler` mit HTTP-`ETag`/`If-None-Match` (`304 Not Modified`) auf neue GitHub Releases.
+  * Informiert alle aktuell online befindlichen Admins (OP oder `stonemute.admin`) sofort per `GlobalRegionScheduler` + `EntityScheduler` mit klickbarer SmallCaps-Nachricht, einheitlichem `»`-Prefix & Hover-URL (1× pro neuer Version, Join-Hinweis bleibt zusätzlich aktiv).
