@@ -1,6 +1,6 @@
 # 🔇 StonemuteSMP – LiteBans <-> SimpleVoiceChat Mute-Sync (Folia 26.2)
 
-Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.2.0).  
+Willkommen in der offiziellen Dokumentation für **StonemuteSMP** (Version 1.3.0).  
 StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (Java 25, `folia-supported: true`) zur Synchronisation von LiteBans-Mutes mit SimpleVoiceChat.
 
 ---
@@ -16,6 +16,7 @@ StonemuteSMP ist die vollständig **Folia-26.2-native** Edition von Stonemute (J
 8. [Changelog v1.1.1](#7-changelog-v111)
 9. [Changelog v1.1.2](#changelog-v112)
 10. [Changelog v1.2.0](#changelog-v120)
+11. [Changelog v1.3.0](#changelog-v130)
 
 ---
 
@@ -105,3 +106,15 @@ Die fertige JAR liegt unter `build/libs/StonemuteSMP-1.1.2.jar`.
 * **Live-Update-Checker (`GitHubUpdateChecker`):**
   * Prüft im laufenden Betrieb alle 5 Minuten über den Folia `AsyncScheduler` mit HTTP-`ETag`/`If-None-Match` (`304 Not Modified`) auf neue GitHub Releases.
   * Informiert alle aktuell online befindlichen Admins (OP oder `stonemute.admin`) sofort per `GlobalRegionScheduler` + `EntityScheduler` mit klickbarer SmallCaps-Nachricht, einheitlichem `»`-Prefix & Hover-URL (1× pro neuer Version, Join-Hinweis bleibt zusätzlich aktiv).
+
+---
+
+## Changelog v1.3.0
+
+### ⏱️ Restdauer & Grund im Voice-Mute + Reload- & Performance-Fixes (Folia 26.2)
+* **Versionierung:** Plugin auf Version `1.3.0` (`+0.1.0` Minor) angehoben.
+* **Restdauer & Grund in Voice-Mute-Nachricht (`MuteService`, `StonemuteConfig`, `VoiceChatHook`):**
+  * LiteBans-Abfragen cachen nun einen `MuteInfo`-Record (`reason`, `untilMillis`) statt nur eines `boolean` (inkl. sofortiger Ablaufprüfung im Cache).
+  * Neue MiniMessage-Platzhalter `<reason>` und `<duration>` (schön formatiert auf Deutsch in SmallCaps, z. B. `2ᴛ 4ꜱᴛᴅ 15ᴍɪɴ`, `35ꜱᴇᴋ` oder `ᴘᴇʀᴍᴀɴᴇɴᴛ`) in `messages.muted-actionbar` (sicher via `Placeholder.unparsed`).
+* **Reload-Bug behoben (`VoiceChatHook`, `LuckPermsHook`):** Greifen nun live auf die aktuelle `StonemuteConfig` (`plugin.getSettings()`) zu und nutzen vor-gecachte MiniMessage-`Component`s.
+* **LiteBans N-Query-Storm behoben (`LiteBansHook`):** `entryAdded`/`entryRemoved` aktualisiert gezielt nur den betroffenen Spieler (`entry.getUuid()`) bzw. bei IP-Mutes nur Online-Spieler mit derselben IP statt `refreshAll()`.

@@ -52,7 +52,7 @@ public final class StonemuteSMP extends JavaPlugin implements CommandExecutor, T
 
         LuckPermsHook luckPermsHook = null;
         try {
-            luckPermsHook = new LuckPermsHook(settings);
+            luckPermsHook = new LuckPermsHook(this);
         } catch (Throwable e) {
             getLogger().warning("LuckPerms-API nicht verfuegbar oder nicht geladen: " + e.getMessage());
         }

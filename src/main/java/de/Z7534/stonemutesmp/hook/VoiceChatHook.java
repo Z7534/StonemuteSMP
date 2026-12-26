@@ -2,12 +2,11 @@ package de.Z7534.stonemutesmp.hook;
 
 import de.Z7534.stonemutesmp.StonemuteSMP;
 import de.Z7534.stonemutesmp.mute.MuteService;
-import de.Z7534.stonemutesmp.util.SmallCapsUtil;
 import de.maxhenkel.voicechat.api.VoicechatConnection;
 import de.maxhenkel.voicechat.api.VoicechatPlugin;
 import de.maxhenkel.voicechat.api.events.EventRegistration;
 import de.maxhenkel.voicechat.api.events.MicrophonePacketEvent;
-import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
 import org.bukkit.entity.Player;
 
@@ -43,7 +42,8 @@ public final class VoiceChatHook implements VoicechatPlugin {
         }
 
         UUID uuid = connection.getPlayer().getUuid();
-        if (!muteService.isMuted(uuid)) {
+        MuteService.MuteInfo muteInfo = muteService.getMuteInfo(uuid);
+        if (muteInfo == null) {
             return;
         }
         if (luckPermsHook != null && luckPermsHook.hasBypass(uuid)) {
@@ -51,10 +51,10 @@ public final class VoiceChatHook implements VoicechatPlugin {
         }
 
         event.cancel();
-        notifyMuted(uuid);
+        notifyMuted(uuid, muteInfo);
     }
 
-    private void notifyMuted(UUID uuid) {
+    private void notifyMuted(UUID uuid, MuteService.MuteInfo muteInfo) {
         if (!muteService.shouldNotify(uuid) || !plugin.isEnabled()) {
             return;
         }
@@ -62,10 +62,10 @@ public final class VoiceChatHook implements VoicechatPlugin {
         if (player == null) {
             return;
         }
-        String rawMsg = plugin.getSettings().mutedMessage();
+        Component message = plugin.getSettings().buildMutedComponent(muteInfo);
         player.getScheduler().execute(plugin, () -> {
             if (player.isOnline()) {
-                player.sendActionBar(MiniMessage.miniMessage().deserialize(SmallCapsUtil.toSmallCaps(rawMsg)));
+                player.sendActionBar(message);
             }
         }, null, 0L);
     }
